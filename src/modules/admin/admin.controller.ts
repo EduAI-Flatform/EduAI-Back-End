@@ -41,6 +41,7 @@ import {
 import { PaginatedAuditLogResponseDto } from './dto/audit-log-response.dto';
 import { ListAdminUsersQueryDto } from './dto/list-admin-users-query.dto';
 import { ListAuditLogsQueryDto } from './dto/list-audit-logs-query.dto';
+import { AdminFinanceReportQueryDto } from './dto/admin-finance-report-query.dto';
 import {
   UpdateAdminUserRolesDto,
   UpdateAdminUserStatusDto,
@@ -67,6 +68,13 @@ export class AdminController {
   })
   getOverview(): Promise<AdminOverviewResponse> {
     return this.adminService.getOverview();
+  }
+
+  @Get('reports/finance')
+  @Roles(RoleName.platform_admin)
+  @ApiOkResponse({ description: 'Reconciled cash-flow totals and time-series report returned successfully.' })
+  getFinanceReport(@Query() query: AdminFinanceReportQueryDto) {
+    return this.adminService.getFinanceReport(query.period);
   }
 
   @Get('audit-logs')
