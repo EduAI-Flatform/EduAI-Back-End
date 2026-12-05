@@ -33,6 +33,10 @@ export class AvatarStorageService {
     return this.uploadImage(file, 'profile-covers', MAX_COVER_FILE_SIZE_BYTES);
   }
 
+  uploadBrandAsset(file: UploadedAvatarFile): Promise<StoredAvatar> {
+    return this.uploadImage(file, 'brand-assets', MAX_COVER_FILE_SIZE_BYTES);
+  }
+
   async delete(key: string): Promise<void> {
     const r2 = this.requireStorage();
     await this.getClient(r2.accountId, r2.accessKeyId, r2.secretAccessKey).send(
@@ -42,7 +46,7 @@ export class AvatarStorageService {
 
   private async uploadImage(
     file: UploadedAvatarFile,
-    prefix: 'avatars' | 'portfolio-images' | 'profile-covers',
+    prefix: 'avatars' | 'portfolio-images' | 'profile-covers' | 'brand-assets',
     maxSize: number,
   ): Promise<StoredAvatar> {
     this.validateFile(file, maxSize);
