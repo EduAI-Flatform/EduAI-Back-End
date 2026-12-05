@@ -6,6 +6,8 @@ import {
   UserStatus,
 } from '../../../generated/prisma/client';
 import { PrismaService } from '../../prisma/prisma.service';
+import { financeQuery, financeWindow, summarizeFinance, type FinanceRow } from './admin-finance-report';
+import type { AdminFinancePeriod } from './dto/admin-finance-report-query.dto';
 
 interface StatusCount<TStatus extends string> {
   status: TStatus;
@@ -67,6 +69,12 @@ export interface AdminOverviewResponse {
 @Injectable()
 export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async getFinanceReport(period: AdminFinancePeriod = 'month') {
+    const window = financeWindow(period);
+    const rows = await this.prisma.$queryRaw<FinanceRow[]>(financeQuery(period, window.from, window.until));
+    return summarizeFinance(period, window, rows);
+  }
 
   async getOverview(): Promise<AdminOverviewResponse> {
     const [
